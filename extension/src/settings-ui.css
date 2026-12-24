@@ -1,0 +1,23 @@
+/* 色は呼び出し側の --ui-* で指定する */
+.mds-section { margin-bottom: 16px; }
+.mds-section h3 { font-size: 13px; margin: 0 0 6px; border-bottom: 1px solid var(--ui-border); padding-bottom: 4px; }
+.mds-section h4 { font-size: 11px; margin: 8px 0 4px; color: var(--ui-muted); }
+.mds-settings { font: 13px/1.5 system-ui, sans-serif; }
+.mds-settings select, .mds-settings button { font: inherit; color: inherit; background: var(--ui-bg); border: 1px solid var(--ui-border); border-radius: 6px; cursor: pointer; }
+.mds-settings select { padding: 2px 4px; }
+.mds-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0; }
+.mds-row > span:first-child { white-space: nowrap; }
+.mds-row > select { width: 52%; }
+.mds-range { display: flex; align-items: center; gap: 6px; width: 52%; }
+.mds-range input { flex: 1; min-width: 0; accent-color: var(--ui-accent); }
+.mds-range output { width: 3.5em; text-align: right; font-variant-numeric: tabular-nums; }
+.mds-check { display: flex; align-items: flex-start; gap: 6px; margin: 4px 0; }
+.mds-note { font-size: 11px; color: var(--ui-muted); margin: 4px 0; }
+.mds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 6px; }
+.mds-settings .mds-card { display: flex; flex-direction: column; gap: 4px; padding: 4px; font-size: 11px; text-align: left; }
+.mds-settings .mds-card[aria-pressed="true"] { border-color: var(--ui-accent); box-shadow: 0 0 0 1px var(--ui-accent); }
+.mds-swatch { display: flex; border-radius: 4px; overflow: hidden; border: 1px solid var(--ui-border); }
+.mds-chip { flex: 1; display: flex; align-items: center; gap: 3px; padding: 4px 6px; }
+.mds-chip b { margin-right: auto; font-size: 12px; }
+.mds-chip i { width: 7px; height: 7px; border-radius: 50%; }
+.mds-settings .mds-reset { padding: 4px 10px; }

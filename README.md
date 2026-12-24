@@ -3,7 +3,8 @@
 散在するローカルの Markdown ファイルをブックマークのように登録して素早く開き、Chrome 上で整形表示する Chrome 拡張機能（Manifest V3）です。
 
 - ローカルの `.md` / `.markdown` を登録してリスト管理（表示名・タグ・メモ・検索）
-- `file:///*.md` を開くと自動で Markdown レンダリング（GFM・コードハイライト・ダーク/ライト対応）
+- `file:///*.md` を開くと自動で Markdown レンダリング（GFM と各種方言・数式・Mermaid・コードハイライト）
+- エディタで定番の21テーマ、文字サイズ・行間・フォント・本文幅、リンクの開き方を設定可能
 - ポップアップ・サイドパネル・設定ページの3か所から同じリストを操作
 - ビルド不要・外部通信なし（ライブラリは同梱）
 
@@ -47,7 +48,33 @@
 
 ### ビューア表示
 
-レンダリング結果は右上の「ライト／ダーク」で表示テーマを、「ソース表示」で元テキストと切り替えられます。初期値はポップアップ／設定の「表示テーマ」（システムに従う／ライト／ダーク）です。サニタイズ済みのため、Markdown 内の生 HTML によるスクリプトは実行されません。相対パスの画像・リンクは元ファイル基準で解決されます。
+レンダリング結果の右上から操作します。
+
+- **ライト／ダーク**：ライト時・ダーク時に指定したテーマを切り替えます
+- **表示設定**：下記の設定パネルを開きます（変更はすぐ反映され、開いている他のタブにも適用されます）
+- **ソース表示**：元テキストと切り替えます
+
+コードブロックはマウスを重ねると「コピー」ボタンが出ます。サニタイズ済みのため、Markdown 内の生 HTML によるスクリプトは実行されません。相対パスの画像・リンクは元ファイル基準で解決されます。
+
+### 表示設定
+
+ビューアの「表示設定」と、ポップアップ／サイドパネル／設定ページの「設定」タブは同じ内容です。
+
+| 項目 | 内容 |
+| --- | --- |
+| テーマ | システムに従う（ライト時・ダーク時のテーマを各々指定）または固定。GitHub / VS Code / One / Dracula / Monokai / Solarized / Nord / Tokyo Night / Catppuccin / Gruvbox / Night Owl / Ayu |
+| 文字とレイアウト | 文字サイズ、コードの文字サイズ、行間、本文・コードのフォント、本文の幅、コードの折り返し |
+| リンクの開き方 | Markdown へのリンクと、その他のリンクを別々に「同じタブ／別タブ」で指定（ページ内リンクは常に同じタブ） |
+| Markdown 方言 | プリセット（GitHub / CommonMark / Obsidian / Zenn・Qiita / すべて有効）と記法ごとの ON/OFF |
+
+コードフォント（JetBrains Mono など）は端末にインストールされている場合のみ使われます。テーマの配色は各テーマを参考にした近似値です。
+
+### 対応する記法の範囲
+
+- 数式は KaTeX（MathML 出力）、図は Mermaid で描画します。いずれも同梱で、通信は発生しません。
+- Wikiリンク `[[ページ]]` は**今のファイルからの相対パス**として解決します。Obsidian の Vault 全体の検索はしません。
+- Zenn / Qiita は `:::` の囲みのみ対応です。埋め込み（`@[youtube]` 等）や独自の画像サイズ指定には対応していません。
+- フロントマターは単純な `キー: 値` とリストを表にします（入れ子の YAML は1行にまとめます）。
 
 ## トラブルシューティング
 
@@ -61,12 +88,18 @@
 docs/                    仕様書
 extension/
 ├─ manifest.json
-├─ lib/                  marked / DOMPurify / highlight.js / github-markdown-css（同梱）
+├─ lib/                  marked / marked-footnote / DOMPurify / highlight.js / KaTeX / Mermaid
+│                        / github-markdown-css / gemoji 対応表（同梱。追加分のライセンスは lib/licenses/）
 └─ src/
    ├─ panel.html|js|css  登録リスト UI（ポップアップ／サイドパネル／設定ページ共用）
    ├─ content.js         file:///*.md のレンダリング
    ├─ viewer.html|js     ダウンロード扱いになる環境向けフォールバックビューア
    ├─ render.js|css      Markdown → サニタイズ済み HTML の共通描画
+   ├─ dialects.js        方言ごとの記法拡張
+   ├─ themes.js          テーマ配色・フォント定義と適用
+   ├─ settings.js        設定の既定値・保存・移行
+   ├─ settings-ui.js|css 表示設定フォーム（パネルとビューアで共用）
+   ├─ syntax.css         コードハイライトの配色
    └─ urlutil.js         file:// URL の判定・正規化
 ```
 
@@ -81,4 +114,4 @@ extension/
 
 ## 同梱ライブラリ
 
-[marked](https://github.com/markedjs/marked)、[DOMPurify](https://github.com/cure53/DOMPurify)、[highlight.js](https://github.com/highlightjs/highlight.js)、[github-markdown-css](https://github.com/sindresorhus/github-markdown-css)（各ライセンスはそれぞれのリポジトリを参照）
+[marked](https://github.com/markedjs/marked)、[DOMPurify](https://github.com/cure53/DOMPurify)、[highlight.js](https://github.com/highlightjs/highlight.js)、[marked-footnote](https://github.com/bent10/marked-extensions)、[KaTeX](https://github.com/KaTeX/KaTeX)、[Mermaid](https://github.com/mermaid-js/mermaid)、[gemoji](https://github.com/wooorm/gemoji)、[github-markdown-css](https://github.com/sindresorhus/github-markdown-css)（各ライセンスはそれぞれのリポジトリを参照）

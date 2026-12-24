@@ -1,4 +1,4 @@
-:root { color-scheme: light dark; --b: #d0d7de; --muted: #6e7781; --accent: #0969da; }
+:root { color-scheme: light dark; --b: #d0d7de; --muted: #6e7781; --accent: #0969da; --ui-bg: transparent; --ui-border: var(--b); --ui-muted: var(--muted); --ui-accent: var(--accent); }
 @media (prefers-color-scheme: dark) { :root { --b: #30363d; --muted: #8b949e; --accent: #58a6ff; } }
 body { font: 13px/1.5 system-ui, sans-serif; margin: 0; padding: 12px; width: 440px; box-sizing: border-box; }
 body.full, body.side { width: auto; max-width: 760px; margin: 0 auto; }
@@ -25,6 +25,9 @@ li { border: 1px solid var(--b); border-radius: 6px; padding: 8px; margin-bottom
 .actions button { font-size: 11px; padding: 1px 8px; }
 .edit label { display: block; margin-top: 4px; font-size: 11px; color: var(--muted); }
 .empty { color: var(--muted); text-align: center; }
-footer { margin-top: 8px; font-size: 11px; color: var(--muted); }
-footer label { display: block; margin-top: 6px; }
-footer select { width: auto; max-width: 100%; margin-left: 4px; vertical-align: baseline; }
+[hidden] { display: none !important; }
+.tabs { display: flex; gap: 4px; margin-bottom: 10px; border-bottom: 1px solid var(--b); }
+.tabs button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; }
+.tabs button[aria-selected="true"] { border-bottom-color: var(--accent); font-weight: 600; }
+.viewer-opt { display: block; margin-bottom: 12px; }
+.mds-settings select { background: Canvas; }

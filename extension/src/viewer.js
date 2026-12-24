@@ -15,7 +15,7 @@
     const res = await fetch(url);
     if (!res.ok) throw new Error(String(res.status));
     const text = await res.text();
-    const title = MDRender.mount(root, text, url, {
+    const title = await MDRender.mount(root, text, url, {
       viewerHref: (u) => location.pathname + '?src=' + encodeURIComponent(u),
     });
     document.title = (title || MDUtil.fileName(url)) + ' - MD Viewer';

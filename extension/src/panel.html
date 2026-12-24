@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MD Launcher</title>
 <link rel="stylesheet" href="panel.css">
+<link rel="stylesheet" href="settings-ui.css">
 </head>
 <body>
 <div id="banner" class="banner" hidden>
@@ -12,6 +13,12 @@
   「ファイルのURLへのアクセスを許可する」をONにしてください。
 </div>
 
+<nav class="tabs" role="tablist">
+  <button type="button" role="tab" id="tabFiles" aria-controls="viewFiles" aria-selected="true">ファイル</button>
+  <button type="button" role="tab" id="tabSettings" aria-controls="viewSettings" aria-selected="false">設定</button>
+</nav>
+
+<div id="viewFiles" role="tabpanel">
 <header>
   <button id="addCurrent" class="primary">＋このファイルを登録</button>
   <button id="addAllTabs">開いている .md タブをすべて登録</button>
@@ -34,18 +41,17 @@
 <ul id="list"></ul>
 <p id="empty" class="empty" hidden>登録されたファイルはありません。</p>
 
-<footer>
-  <label><input type="checkbox" id="useViewer"> ビューアページで開く（.md がダウンロードされる環境向け）</label>
-  <label>表示テーマ
-    <select id="mdTheme">
-      <option value="system">システムに従う</option>
-      <option value="light">ライト</option>
-      <option value="dark">ダーク</option>
-    </select>
-  </label>
-</footer>
+</div>
+
+<div id="viewSettings" role="tabpanel" hidden>
+  <label class="viewer-opt"><input type="checkbox" id="useViewer"> ビューアページで開く（.md がダウンロードされる環境向け）</label>
+  <div id="settingsForm" class="mds-settings"></div>
+</div>
 
 <script src="urlutil.js"></script>
+<script src="settings.js"></script>
+<script src="themes.js"></script>
+<script src="settings-ui.js"></script>
 <script src="panel.js"></script>
 </body>
 </html>

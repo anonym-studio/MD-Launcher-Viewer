@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "MD Launcher & Viewer",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "散在するローカルのMarkdownファイルを登録・起動し、Chromeで整形表示します。",
   "permissions": [
     "storage",
@@ -28,17 +28,24 @@
       ],
       "js": [
         "lib/marked.umd.js",
+        "lib/marked-footnote.umd.js",
         "lib/purify.min.js",
         "lib/highlight.min.js",
+        "lib/katex.min.js",
+        "lib/emoji.js",
         "src/urlutil.js",
-        "src/theme.js",
+        "src/settings.js",
+        "src/themes.js",
+        "src/dialects.js",
+        "src/settings-ui.js",
         "src/render.js",
         "src/content.js"
       ],
       "css": [
         "lib/github-markdown.css",
-        "lib/hljs.css",
-        "src/render.css"
+        "src/syntax.css",
+        "src/render.css",
+        "src/settings-ui.css"
       ],
       "run_at": "document_end"
     }
@@ -49,5 +56,15 @@
   "minimum_chrome_version": "116",
   "side_panel": {
     "default_path": "src/panel.html?side=1"
-  }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "lib/mermaid.min.js"
+      ],
+      "matches": [
+        "file:///*"
+      ]
+    }
+  ]
 }

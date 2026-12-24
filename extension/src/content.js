@@ -7,6 +7,5 @@
   document.body.classList.add('mdlv-root');
   const root = document.createElement('div');
   document.body.appendChild(root);
-  const title = MDRender.mount(root, text, location.href);
-  if (title) document.title = title;
+  MDRender.mount(root, text, location.href).then((title) => { if (title) document.title = title; });
 })();
